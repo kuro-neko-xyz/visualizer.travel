@@ -1,4 +1,4 @@
-import { Text } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 import useStorage from "@/hooks/useStorage";
 import { createContext, Dispatch, SetStateAction } from "react";
@@ -26,21 +26,27 @@ export default function TabLayout() {
           name="flights"
           options={{
             title: "Flights",
-            tabBarIcon: () => <Text>✈️</Text>,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="airplane" size={size} color={color} />
+            ),
           }}
         />
         <Tabs.Screen
           name="accommodations"
           options={{
             title: "Accommodations",
-            tabBarIcon: () => <Text>🏨</Text>,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="bed" size={size} color={color} />
+            ),
           }}
         />
         <Tabs.Screen
           name="itinerary"
           options={{
             title: "Itinerary",
-            tabBarIcon: () => <Text>🗓️</Text>,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="calendar" size={size} color={color} />
+            ),
           }}
         />
         <Tabs.Screen
