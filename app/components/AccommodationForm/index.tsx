@@ -14,6 +14,12 @@ import handleAddAccommodation from "@/helpers/accommodations/handleAddAccommodat
 import Autocomplete from "../Autocomplete";
 import AirportOption from "../AirportOption";
 import { Picker } from "@react-native-picker/picker";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import {
+  ACCENT_COLOR,
+  ACCENT_SHADOW_COLOR,
+  ON_ACCENT_COLOR,
+} from "@/constants/colors";
 import { SelectOptions } from "@/models/SelectOption";
 import { Trips } from "@/models/Trip";
 import { AirportSearchResult } from "@/models/AirportSearch";
@@ -92,10 +98,14 @@ const AccommodationForm: FC<AccommodationFormProps> = ({
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.addButton} onPress={handleOpenModal}>
-        <Text style={isLight ? styles.labelLight : styles.labelDark}>
-          ➕ Add Accommodation
-        </Text>
+      <TouchableOpacity
+        style={styles.addButton}
+        onPress={handleOpenModal}
+        accessibilityRole="button"
+        activeOpacity={0.8}
+      >
+        <Ionicons name="add" size={20} color={ON_ACCENT_COLOR} />
+        <Text style={styles.addButtonLabel}>Add Accommodation</Text>
       </TouchableOpacity>
       <Modal animationType="slide" transparent visible={showModal}>
         <View
@@ -373,10 +383,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   addButton: {
-    padding: 10,
-    margin: 10,
-    marginBottom: 50,
     position: "absolute",
+    margin: 10,
+    marginBottom: 100,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingVertical: 12,
+    paddingLeft: 16,
+    paddingRight: 20,
+    borderRadius: 999,
+    backgroundColor: ACCENT_COLOR,
+    boxShadow: `0px 4px 12px ${ACCENT_SHADOW_COLOR}`,
+  },
+  addButtonLabel: {
+    color: ON_ACCENT_COLOR,
+    fontFamily: "sans",
+    fontWeight: "bold",
+    fontSize: 16,
   },
   labelLight: {
     color: "black",
@@ -458,7 +482,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   enabled: {
-    backgroundColor: "#007AFF",
+    backgroundColor: ACCENT_COLOR,
   },
   disabled: {
     backgroundColor: "#CCCCCC",
